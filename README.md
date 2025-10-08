@@ -1,24 +1,21 @@
 # smartautofill
 
-Cross-browser extension that learns what you type into forms and suggests answers for similar fields later.
+This extension learns what I type into forms and suggests answers when similar fields show up later.
 
-Install for local development
+Local develop
 
-- Chrome: open `chrome://extensions`, enable Developer Mode, Load unpacked, select `extension/`.
-- Firefox: open `about:debugging#/runtime/this-firefox`, Load Temporary Add-on…, choose `extension/manifest.json`.
- - Firefox (if service workers are disabled): open `about:debugging#/runtime/this-firefox`, Load Temporary Add-on…, choose `extension-firefox/manifest.json` (MV2).
+- Chrome: `chrome://extensions` → enable Developer Mode → Load unpacked → pick `extension/`.
+- Firefox: `about:debugging#/runtime/this-firefox` → Load Temporary Add-on… → pick `extension/manifest.json`.
+- Firefox (MV2 fallback): if service workers are disabled, load `extension-firefox/manifest.json`.
 - Safari: see below.
 
-Safari (Safari Web Extension)
+Safari (Web Extension)
 
-1. On macOS with Xcode installed, run in this folder:
-   `xcrun safari-web-extension-converter ./extension --app-name SmartAutofill --force --no-open`
-2. Open the generated Xcode project, set signing, build and run the app; enable the extension in Safari Preferences → Extensions.
+1. On macOS with Xcode: `xcrun safari-web-extension-converter ./extension --app-name SmartAutofill --force --no-open`
+2. Open the Xcode project, set signing, build, run; enable in Safari Preferences → Extensions.
 
 Notes
 
-- Data is stored locally via `chrome.storage.local` under key `smartAutofillEntriesV1`.
-- Suggestions use cosine similarity over tokenized field context text.
+- Stores data locally in `chrome.storage.local` (`smartAutofillEntriesV1`).
+- Suggestions use cosine similarity over tokens from the field context.
 - Password fields are ignored.
-
-Contact for issues or questions: bhavanam@seas.upenn.edu

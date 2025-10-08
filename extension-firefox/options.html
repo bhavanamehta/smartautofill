@@ -20,7 +20,11 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const verEl = document.getElementById('version');
-      try { chrome.management && chrome.runtime.getManifest && (verEl.textContent = chrome.runtime.getManifest().version); } catch {}
+      try {
+        if (chrome && chrome.runtime && chrome.runtime.getManifest) {
+          verEl.textContent = chrome.runtime.getManifest().version;
+        }
+      } catch {}
     });
   </script>
   </head>

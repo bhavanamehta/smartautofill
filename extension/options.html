@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Autofill — Options</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { max-width: 960px; margin: 40px auto; padding: 0 16px; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial; color: #24292f; }
+    h1 { font-size: 20px; margin-bottom: 16px; }
+    .controls { display: flex; gap: 8px; margin-bottom: 16px; }
+    button { background: #0969da; color: #fff; border: 1px solid #0969da; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+    button.secondary { background: #f6f8fa; color: #24292f; border-color: #d0d7de; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 8px; border-bottom: 1px solid #d8dee4; vertical-align: top; }
+    th { text-align: left; background: #f6f8fa; }
+    code { background: #f6f8fa; padding: 1px 4px; border-radius: 4px; }
+  </style>
+  <script defer src="options.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const verEl = document.getElementById('version');
+      try { chrome.management && chrome.runtime.getManifest && (verEl.textContent = chrome.runtime.getManifest().version); } catch {}
+    });
+  </script>
+  </head>
+<body>
+  <h1>Smart Autofill <small id="version" style="font-weight: normal; color:#57606a"></small></h1>
+  <div class="controls">
+    <button id="refresh">Refresh</button>
+    <button id="export" class="secondary">Export JSON</button>
+    <button id="clear" class="secondary">Clear All</button>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 18%">Field Key</th>
+        <th style="width: 32%">Value</th>
+        <th>Context</th>
+        <th style="width: 18%">URL</th>
+        <th style="width: 14%">Time</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+</body>
+</html>
+

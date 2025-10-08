@@ -20,3 +20,5 @@ Notes
 - Data is stored locally via `chrome.storage.local` under key `smartAutofillEntriesV1`.
 - Suggestions use cosine similarity over tokenized field context text.
 - Password fields are ignored.
+
+Contact for issues or questions: bhavanam@seas.upenn.edu

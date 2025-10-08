@@ -6,6 +6,7 @@ Install for local development
 
 - Chrome: open `chrome://extensions`, enable Developer Mode, Load unpacked, select `extension/`.
 - Firefox: open `about:debugging#/runtime/this-firefox`, Load Temporary Add-on…, choose `extension/manifest.json`.
+ - Firefox (if service workers are disabled): open `about:debugging#/runtime/this-firefox`, Load Temporary Add-on…, choose `extension-firefox/manifest.json` (MV2).
 - Safari: see below.
 
 Safari (Safari Web Extension)
